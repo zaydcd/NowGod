@@ -236,6 +236,14 @@
       #summary b.late {
         color: #ffd166;
       }
+      #rank {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #3b4a63;
+        font-size: 17px;
+        font-weight: 700;
+        color: #7bd38f;
+      }
       .hidden {
         display: none;
       }
@@ -273,6 +281,7 @@
         <button id="restart">Пройти ещё раз</button>
         <div id="list"></div>
         <div id="summary"></div>
+        <div id="rank"></div>
       </div>
     </div>
     <script>
@@ -668,6 +677,13 @@
           QUESTIONS.length +
           '.';
 
+        let rank = '';
+        if (wrongN < 3) rank = 'Альберт Эйнштейн';
+        else if (wrongN < 6) rank = 'Эйзенштейн';
+        else if (wrongN < 9) rank = 'Алберт Эпштейн';
+        else if (wrongN < 12) rank = 'Антот Айзеншпиц';
+        $('rank').textContent = rank ? 'Ваш уровень: ' + rank : '';
+
         const list = $('list');
         state.forEach((s, n) => {
           const q = QUESTIONS[s.i];
@@ -715,6 +731,7 @@
         result.classList.add('hidden');
         $('list').innerHTML = '';
         $('summary').innerHTML = '';
+        $('rank').textContent = '';
         loadQuestion();
       });
 
