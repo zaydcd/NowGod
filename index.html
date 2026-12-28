@@ -237,10 +237,11 @@
         color: #ffd166;
       }
       #rank {
-        margin-top: 10px;
+        margin: 10px 0 18px;
         padding-top: 10px;
         border-top: 1px solid #3b4a63;
-        font-size: 17px;
+        font-size: 34px;
+        line-height: 1.2;
         font-weight: 700;
         color: #7bd38f;
       }
@@ -278,10 +279,10 @@
             <div class="l">просрочено</div>
           </div>
         </div>
+        <div id="rank"></div>
         <button id="restart">Пройти ещё раз</button>
         <div id="list"></div>
         <div id="summary"></div>
-        <div id="rank"></div>
       </div>
     </div>
     <script>
@@ -678,10 +679,11 @@
           '.';
 
         let rank = '';
-        if (wrongN < 3) rank = 'Альберт Эйнштейн';
+        if (wrongN > 12) rank = 'Не удалось измерить';
+        else if (wrongN < 3) rank = 'Альберт Эйнштейн';
         else if (wrongN < 6) rank = 'Эйзенштейн';
         else if (wrongN < 9) rank = 'Алберт Эпштейн';
-        else if (wrongN < 12) rank = 'Антот Айзеншпиц';
+        else if (wrongN < 12) rank = 'Алберт Упштейн';
         $('rank').textContent = rank ? 'Ваш уровень: ' + rank : '';
 
         const list = $('list');
